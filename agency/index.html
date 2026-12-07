@@ -985,7 +985,7 @@
     <p class="legal-updated">Last updated: September 2026</p>
 
     <h3>Who this is</h3>
-    <p>CreativeFlow is a freelance video editing service operated by Rich Malone ("I", "me"). These terms apply whenever you hire me to edit video content, whether through the contact form on this site, email, or a direct message.</p>
+    <p>CreativeFlow is a freelance video editing service operated by Rich Malone ("I", "me"). These terms apply whenever you hire me to edit video content, whether by booking a call through the Cal.com link on this site, by email, or by a direct message.</p>
 
     <h3>The work</h3>
     <p>Pricing and turnaround are agreed before work begins. The offer includes a set number of revisions (as listed on this site). Additional rounds beyond that can be arranged for an extra fee.</p>
@@ -1014,10 +1014,10 @@
     <p class="legal-updated">Last updated: October 2026</p>
 
     <h3>What I collect</h3>
-    <p>When you send the contact form on this site, your name, email and message are saved to my private CreativeFlow dashboard, which only I can open, so I can reply to you. To stop spam, the form also keeps a scrambled (hashed) version of your internet address, which can't be turned back into your real address, and deletes it after two days. If the dashboard can't be reached, the form opens a pre-filled email in your own email app instead. This site doesn't use tracking cookies, ad pixels, or third-party analytics. Videos on the site are hosted on YouTube and only load from YouTube when you press play.</p>
+    <p>To get in touch, book a call through the <a href="https://cal.com/creativeflow/discovery" target="_blank" rel="noopener">Cal.com link</a> on this site, or email me at <a href="mailto:richmalone11@gmail.com">richmalone11@gmail.com</a>. Booking on Cal.com asks for your name and email address. This site doesn't use tracking cookies, ad pixels, or third-party analytics. Videos on the site are hosted on YouTube and only load from YouTube when you press play.</p>
 
     <h3>Newsletter</h3>
-    <p>If you join the newsletter, your name and email are saved to the same private dashboard so I can send it to you. They're never sold or shared. Every newsletter has a one-click unsubscribe link, and you can ask me to delete your details at any time.</p>
+    <p>If you join the newsletter, your name and email are saved to my private CreativeFlow dashboard so I can send it to you. They're never sold or shared. Every newsletter has a one-click unsubscribe link, and you can ask me to delete your details at any time.</p>
 
     <h3>Your footage and files</h3>
     <p>If a project involves sending me raw footage or project files, those are kept private and used only to complete your edit. I don't share, sell, or hand them off to anyone else, and I delete project files once the work is finished and delivered, unless you ask me to keep them longer.</p>
@@ -1290,56 +1290,6 @@
     window.addEventListener('hashchange', applyHash);
     applyHash();
     updateScrollLinks();
-
-    var LEAD_ENDPOINT = 'https://creativeflow-ai.netlify.app/api/lead';
-    var leadForm = document.getElementById('lead-form');
-    if (leadForm){
-      var status = document.getElementById('lf-status');
-      leadForm.addEventListener('submit', function(e){
-        e.preventDefault();
-        var name = document.getElementById('lf-name').value.trim();
-        var email = document.getElementById('lf-email').value.trim();
-        var message = document.getElementById('lf-message').value.trim();
-
-        if (!name || !email || !message){
-          status.textContent = 'Fill in all three so I know how to reach you.';
-          status.className = 'form-note error';
-          return;
-        }
-
-        // Inquiries go straight into CreativeFlow HQ (the Leads page). If that can't be reached,
-        // fall back to opening the visitor's email app with the message filled in.
-        var button = leadForm.querySelector('button[type="submit"]');
-        function emailInstead(){
-          var subject = encodeURIComponent('New project inquiry from ' + name);
-          var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
-          status.textContent = 'Opening your email app so you can hit send...';
-          status.className = 'form-note success';
-          window.location.href = 'mailto:richmalone11@gmail.com?subject=' + subject + '&body=' + body;
-        }
-        button.disabled = true;
-        status.textContent = 'Sending...';
-        status.className = 'form-note';
-        fetch(LEAD_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: name, email: email, message: message, website: document.getElementById('lf-website').value })
-        }).then(function(res){
-          if (res.ok) {
-            leadForm.reset();
-            status.textContent = "Got it! I'll get back to you at " + email + ' soon.';
-            status.className = 'form-note success';
-            return;
-          }
-          return res.json().catch(function(){ return {}; }).then(function(data){
-            var code = data && data.error && data.error.code;
-            if (code === 'bad_email') { status.textContent = "That email doesn't look right. Check it and try again."; status.className = 'form-note error'; return; }
-            if (code === 'daily_limit') { status.textContent = "You've already sent a few today. Email me directly at richmalone11@gmail.com."; status.className = 'form-note error'; return; }
-            emailInstead();
-          });
-        }).catch(emailInstead).then(function(){ button.disabled = false; });
-      });
-    }
   })();
 </script>
 
