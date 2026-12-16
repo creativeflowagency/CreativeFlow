@@ -371,6 +371,7 @@
     justify-content: center;
     margin-bottom: 16px;
   }
+  .proof-thumb-vertical{ background-color: #0e0f13; background-size: contain; background-repeat: no-repeat; }
   .proof-card h3{ font-size: 22px; font-weight: 700; margin: 0 0 4px; }
   .proof-card p{ margin: 0; color: var(--ink-dim); font-weight: 400; font-size: 15px; }
   .proof-card > div{ border-radius: 10px !important; border-color: var(--paper-line) !important; margin-bottom: 16px !important; }
@@ -680,6 +681,7 @@
     #proof h2{ grid-column: 1; margin: 0; max-width: 13ch; }
     #proof .lede{ grid-column: 2; margin: 0; align-self: end; }
     #proof .proof-grid{ grid-column: 1 / -1; margin-top: 48px; }
+    #proof .proof-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
     #about .wrap{
       display: grid;
       grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
@@ -831,6 +833,11 @@
         <div class="proof-thumb" id="sparkxs-video" role="button" tabindex="0" aria-label="Play video: Sparkxs edit" data-video-id="wzJBmYNr9w8"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></svg></div></div>
         <h3>Sparkxs</h3>
         <p>Edited 3 videos for Sparkxs</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-thumb proof-thumb-vertical" id="iion-video" role="button" tabindex="0" aria-label="Play video: IION" data-video-id="Ar8Mg5jgpiE"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></svg></div></div>
+        <h3>IION</h3>
+        <p>Recorded and edited for IION at 109 Studios</p>
       </div>
       <div class="proof-card">
         <div style="border-radius:14px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border);">
@@ -1186,6 +1193,7 @@
 
     initVideoMock(document.getElementById('hero-video'), 'CreativeFlow reel');
     initVideoMock(document.getElementById('sparkxs-video'), 'Sparkxs edit');
+    initVideoMock(document.getElementById('iion-video'), 'IION');
     initVideoMock(document.getElementById('talking-head-1'), 'Talking Head edit 1');
     initVideoMock(document.getElementById('talking-head-2'), 'Talking Head edit 2');
     initVideoMock(document.getElementById('talking-head-3'), 'Talking Head edit 3');
