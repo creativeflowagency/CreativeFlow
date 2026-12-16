@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | CreativeFlow</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0712">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0e0f13;
+    --text: #f3f2ee;
+    --text-dim: #b4b3bb;
+    --accent: #5c2fe0;
+    --accent-ink: #c9c0ff;
+    --font: "Plus Jakarta Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  *{ box-sizing: border-box; }
+  html, body{ margin: 0; background: var(--ink); color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body{ min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; }
+  .sky{
+    position: fixed; inset: -12%; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(42% 32% at 50% 22%, rgba(92,47,224,0.42), transparent 68%),
+      radial-gradient(28% 36% at 82% 78%, rgba(91,123,255,0.16), transparent 70%),
+      radial-gradient(26% 30% at 14% 72%, rgba(92,47,224,0.18), transparent 70%);
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  body::after{
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(0,0,0,0.45) 100%);
+  }
+  @keyframes drift{
+    from{ transform: translate3d(0, 0, 0) scale(1); }
+    to{ transform: translate3d(0, -2.5%, 0) scale(1.06); }
+  }
+  main{
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: calc(28px + env(safe-area-inset-top)) 18px 20px;
+    text-align: center;
+  }
+  .logo{
+    width: 112px; height: 112px;
+    filter: drop-shadow(0 16px 28px rgba(0,0,0,0.45));
+  }
+  h1{
+    margin: 14px 0 0;
+    font-size: clamp(44px, 8vw, 76px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .sub{
+    margin: 12px 0 0;
+    color: var(--text-dim);
+    font-weight: 500;
+    font-size: clamp(15px, 2vw, 18px);
+  }
+  .menu{
+    width: min(280px, 100%);
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .btn{
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    line-height: 1.2;
+    width: 100%;
+  }
+  .btn-solid{ background: var(--accent); color: #fff; }
+  .btn-solid:hover,
+  .btn-solid:focus-visible{ background: #4c22c9; }
+  .btn:focus-visible{
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
+  footer{
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    color: #8e8d96;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  footer a{ color: #d8d7de; text-decoration: none; }
+  footer a:hover{ color: #fff; }
+  footer a:focus-visible{ outline: 2px solid #c9c0ff; outline-offset: 3px; }
+  @media (min-width: 800px){
+    .logo{ width: 148px; height: 148px; }
+    .menu{ margin-top: 40px; }
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .btn{ transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sky, .btn{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main>
+  <a href="/" aria-label="CreativeFlow home"><img class="logo" src="/favicon.png" alt="" width="148" height="148"></a>
+  <h1>Page not found</h1>
+  <p class="sub">This page wasn't found.</p>
+  <nav class="menu" aria-label="Site pages">
+    <a class="btn btn-solid" href="/">Home</a>
+    <a class="btn btn-solid" href="/agency/">Agency</a>
+    <a class="btn btn-solid" href="/app/">App</a>
+  </nav>
+</main>
+<footer>&copy; 2026 CreativeFlow · <a href="/agency/#terms">Terms</a> · <a href="/agency/#privacy">Privacy</a></footer>
+<script>
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".menu .btn"));
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var index = buttons.indexOf(document.activeElement);
+      var next;
+      if (index === -1) next = e.key === "ArrowUp" ? buttons.length - 1 : 0;
+      else next = e.key === "ArrowDown" ? (index + 1) % buttons.length : (index - 1 + buttons.length) % buttons.length;
+      buttons[next].focus();
+      e.preventDefault();
+    });
+  })();
+</script>
+</body>
+</html>
