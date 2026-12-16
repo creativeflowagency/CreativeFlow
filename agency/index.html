@@ -475,10 +475,44 @@
   .offer-addons{ margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text-dim); font-size: 15px; font-weight: 500; }
   .offer-addons strong{ color: #fff; font-weight: 600; }
   #how{ background: var(--paper); }
+  #system{ background: var(--ink); color: var(--text); scroll-margin-top: 84px; }
+  #system h2{ color: #fff; }
+  #system > .wrap > p.lede{ color: var(--text-dim); }
+  .sys{ list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0; position: relative; }
+  .sys-step{ position: relative; padding: 0 0 28px 56px; }
+  .sys-step::before{ content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: linear-gradient(var(--accent), rgba(92,47,224,0.25)); }
+  .sys-step:last-child::before{ display: none; }
+  .sys-n{ position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 0 0 6px rgba(92,47,224,0.18); }
+  .sys-step h3{ margin: 6px 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sys-step p{ margin: 0; color: var(--text-dim); font-size: 15px; line-height: 1.55; max-width: 40ch; }
+  .sys-you .sys-n{ background: #fff; color: var(--ink-text); box-shadow: 0 0 0 6px rgba(255,255,255,0.12); }
+  @media (min-width: 900px){
+    .sys{ grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 16px; }
+    .sys-step{ padding: 56px 0 0; }
+    .sys-step::before{ left: 44px; right: -20px; top: 17px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--accent), rgba(92,47,224,0.25)); }
+  }
   #faq{ background: #fff; }
   #how, #faq{ scroll-margin-top: 84px; }
   .steps{ display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 28px; counter-reset: none; }
   .step{ background: #fff; border: 1px solid var(--paper-line); border-radius: 14px; padding: 22px 22px 24px; }
+  ol.steps{ list-style: none; padding: 0; }
+  .how-sub{ margin: 10px 0 0; color: var(--ink-dim); font-size: 17px; line-height: 1.55; }
+  .how-legend{ display: flex; gap: 8px; margin-top: 16px; }
+  .step-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .role{ display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+  .role-you{ background: #fff; color: var(--ink-text); border: 1px solid var(--border); }
+  .role-us{ background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .step-us{ background: #efeafd; border-color: rgba(92,47,224,0.22); }
+  .step.step-you .n{ background: var(--ink-text); }
+  .how-split{ display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+  .how-col{ border-radius: 14px; padding: 22px 22px 24px; }
+  .how-col h3{ margin: 0 0 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .how-col ul{ margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; }
+  .how-col-you{ background: #fff; border: 1px solid var(--paper-line); color: var(--ink-text); }
+  .how-col-you ul{ color: var(--ink-dim); }
+  .how-col-us{ background: var(--accent); color: #fff; }
+  .how-col-us ul{ color: rgba(255,255,255,0.88); }
+  @media (min-width: 720px){ .how-split{ grid-template-columns: 1fr 1.4fr; } }
   .step .n{ display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
   .step h3{ margin: 14px 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-text); }
   .step p{ margin: 0; color: var(--ink-dim); font-size: 15px; line-height: 1.55; }
@@ -861,12 +895,32 @@
 <section class="dark" id="how">
   <div class="wrap">
     <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Send your footage</h3><p>Upload your raw recordings to a shared Google Drive folder, along with any notes, links or reference videos.</p></div>
-      <div class="step"><span class="n">2</span><h3>We edit</h3><p>Our editors cut and pace each video, then add captions, B&#8209;roll, sound design and colour. We also cut the Shorts and design the thumbnail.</p></div>
-      <div class="step"><span class="n">3</span><h3>You review</h3><p>Watch each edit and send your notes. Every video includes three revision rounds.</p></div>
-      <div class="step"><span class="n">4</span><h3>We deliver</h3><p>Final videos, Shorts and thumbnails go back into your Google Drive folder, ready to upload.</p></div>
+    <p class="how-sub">You record and give feedback. We handle everything in between.</p>
+    <div class="how-legend" aria-hidden="true"><span class="role role-you">You</span><span class="role role-us">CreativeFlow</span></div>
+    <ol class="steps">
+      <li class="step step-you"><div class="step-top"><span class="n">1</span><span class="role role-you">You</span></div><h3>Record and upload</h3><p>Film your videos and drop the raw footage into your shared Google Drive folder, with any notes, links or reference videos.</p></li>
+      <li class="step step-us"><div class="step-top"><span class="n">2</span><span class="role role-us">CreativeFlow</span></div><h3>We edit</h3><p>Our editors cut and pace each video, then add captions, B&#8209;roll, sound design and colour. We also cut the Shorts and design the thumbnail.</p></li>
+      <li class="step step-you"><div class="step-top"><span class="n">3</span><span class="role role-you">You</span></div><h3>Review and send notes</h3><p>Watch each edit and tell us what to change. Every video includes three revision rounds.</p></li>
+      <li class="step step-us"><div class="step-top"><span class="n">4</span><span class="role role-us">CreativeFlow</span></div><h3>We revise and deliver</h3><p>We make your changes, then put the final videos, Shorts and thumbnails back in your Google Drive folder, ready to upload.</p></li>
+    </ol>
+    <div class="how-split">
+      <div class="how-col how-col-you"><h3>Your part</h3><ul><li>Record your videos</li><li>Upload the footage to Google Drive</li><li>Review each edit and send notes</li><li>Publish when it's ready</li></ul></div>
+      <div class="how-col how-col-us"><h3>Our part</h3><ul><li>Editing, pacing and retention</li><li>Captions, B&#8209;roll, sound design and colour</li><li>Shorts cut from every video</li><li>A custom thumbnail for each long-form video</li><li>Revisions until it's right</li></ul></div>
     </div>
+  </div>
+</section>
+
+<section class="dark" id="system">
+  <div class="wrap">
+    <h2>Our system</h2>
+    <p class="lede">Every video goes through the same five stages, so each one is finished to the same standard.</p>
+    <ol class="sys">
+      <li class="sys-step"><span class="sys-n">1</span><h3>Rough cut</h3><p>We go through all your footage, keep the best takes and cut out mistakes, pauses and repeats.</p></li>
+      <li class="sys-step"><span class="sys-n">2</span><h3>Shape the story</h3><p>We tighten the pacing and order the video around a strong hook, so viewers stay to the end.</p></li>
+      <li class="sys-step"><span class="sys-n">3</span><h3>Music &amp; effects</h3><p>Captions, B&#8209;roll, zooms, title cards, music, sound design and the colour grade.</p></li>
+      <li class="sys-step sys-you"><span class="sys-n">4</span><h3>Your review &amp; notes <span class="role role-you">You</span></h3><p>You watch the edit and send your notes. Every video includes three revision rounds.</p></li>
+      <li class="sys-step"><span class="sys-n">5</span><h3>Post</h3><p>We make your changes and deliver the final video, Shorts and thumbnail, ready to post.</p></li>
+    </ol>
   </div>
 </section>
 
