@@ -522,7 +522,7 @@
   .faq details{ border-bottom: 1px solid var(--paper-line); }
   .faq summary{ list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; font-weight: 600; font-size: 17px; color: var(--ink-text); }
   .faq summary::-webkit-details-marker{ display: none; }
-  .faq summary::after{ content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 500; color: var(--accent); background: rgba(92,47,224,0.08); transition: transform 0.2s ease; }
+  .faq summary::after{ content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; background-color: rgba(92,47,224,0.10); background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)); background-size: 12px 2px, 2px 12px; background-position: center; background-repeat: no-repeat; transition: transform 0.2s ease; }
   .faq details[open] summary::after{ transform: rotate(45deg); }
   .faq summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
   .faq details p{ margin: 0 0 20px; padding: 0 2px; color: var(--ink-dim); font-size: 16px; line-height: 1.6; max-width: 62ch; }
@@ -930,7 +930,7 @@
     <div class="faq">
       <details><summary>How do revisions work?</summary><p>Every video includes three revision rounds. Send all your notes for a round together, and we'll return an updated edit with every change made.</p></details>
       <details><summary>How long does delivery take?</summary><p>Each video is delivered in 3 to 4 days. At the start, we plan a schedule that fits your publishing dates.</p></details>
-      <details><summary>Do you use AI?</summary><p>Only to speed up the very first rough cut. From there, our editors edit, refine and finish every video by hand. Your videos are not AI-generated.</p></details>
+      <details><summary>Do you use AI?</summary><p>We never rely on AI to make your videos. Every edit is made by our team of editors, from the first cut to the final export. We only use AI tools to speed up parts of the process, so we can deliver faster.</p></details>
       <details><summary>Who is this for?</summary><p>Business-focused YouTubers: course creators, entrepreneurs building their businesses, and founders building products such as apps, who use YouTube to grow.</p></details>
       <details><summary>Can I add more videos or Shorts?</summary><p>Yes. An extra long-form video is $200 and an extra Short is $30. Both are added to that month's package.</p></details>
     </div>
