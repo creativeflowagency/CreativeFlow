@@ -492,6 +492,17 @@
     .sys-step{ padding: 56px 0 0; }
     .sys-step::before{ left: 44px; right: -20px; top: 17px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--accent), rgba(92,47,224,0.25)); }
   }
+  #who{ background: var(--paper); scroll-margin-top: 84px; }
+  .who-grid{ display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .who-card{ background: #fff; border: 1px solid var(--paper-line); border-radius: 14px; padding: 22px 22px 24px; }
+  .who-ic{ display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(92,47,224,0.10); }
+  .who-ic svg{ width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .who-card h3{ margin: 14px 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-text); }
+  .who-card p{ margin: 0; color: var(--ink-dim); font-size: 15px; line-height: 1.55; }
+  .who-link{ display: inline-block; margin-top: 22px; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+  .who-link:hover{ text-decoration: underline; }
+  @media (min-width: 720px){ .who-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px){ .who-grid{ grid-template-columns: repeat(4, 1fr); } }
   #faq{ background: #fff; }
   #how, #faq{ scroll-margin-top: 84px; }
   .steps{ display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 28px; counter-reset: none; }
@@ -931,6 +942,20 @@
   </div>
 </section>
 
+<section class="dark" id="who">
+  <div class="wrap">
+    <h2>Who we edit for</h2>
+    <p class="lede">Creators who film regularly and want every upload to hold attention, without spending their week in the edit.</p>
+    <div class="who-grid">
+      <div class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><h3>Vlogs</h3><p>Day-in-the-life, travel and lifestyle videos, cut so your story keeps moving and viewers stay to the end.</p></div>
+      <div class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg></span><h3>Gaming</h3><p>Gameplay, commentary and highlights, with the slow parts gone and the best moments hitting hard.</p></div>
+      <div class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span><h3>Business</h3><p>Entrepreneurs, course creators and founders who use YouTube to grow, with clear, credible videos that build trust.</p></div>
+      <div class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg></span><h3>Short-form creators</h3><p>Shorts, Reels and TikToks with a strong hook, fast pacing and captions, made to be watched to the last second.</p></div>
+    </div>
+    <a class="who-link" href="#work">See our work &rarr;</a>
+  </div>
+</section>
+
 <section class="dark" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
@@ -938,7 +963,7 @@
       <details><summary>How do revisions work?</summary><p>Every video includes three revision rounds. Send all your notes for a round together, and we'll return an updated edit with every change made.</p></details>
       <details><summary>How long does delivery take?</summary><p>Each video is delivered in 3 to 4 days. At the start, we plan a schedule that fits your publishing dates.</p></details>
       <details><summary>Do you use AI?</summary><p>We never rely on AI to make your videos. Every edit is made by our team of editors, from the first cut to the final export. We only use AI tools to speed up parts of the process, so we can deliver faster.</p></details>
-      <details><summary>Who is this for?</summary><p>Business-focused YouTubers: course creators, entrepreneurs building their businesses, and founders building products such as apps, who use YouTube to grow.</p></details>
+      <details><summary>Who is this for?</summary><p>Vlog, gaming, business and short-form creators who film regularly and want their videos edited to hold attention. On the business side, that includes course creators, entrepreneurs and founders who use YouTube to grow.</p></details>
       <details><summary>Can I add more videos or Shorts?</summary><p>Yes. An extra long-form video is $200 and an extra Short is $30. Both are added to that month's package.</p></details>
     </div>
   </div>
